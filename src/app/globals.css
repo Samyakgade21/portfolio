@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: #0a0a0a;
+    --fg: #f4f4f5;
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    background: #0a0a0a;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background: #0a0a0a;
+    color: #f4f4f5;
+    font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+    /* Hide system cursor — custom cursor takes over on desktop */
+    cursor: none;
+  }
+
+  /* Restore cursor for touch devices */
+  @media (hover: none) {
+    body { cursor: auto; }
+  }
+
+  /* Inputs still need text cursor */
+  input, textarea, select {
+    cursor: text !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  .section-padding { @apply px-4 md:px-8 lg:px-12; }
+  .max-content { @apply max-w-content mx-auto; }
+
+  /* Glassmorphism card */
+  .glass {
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .glass-hover:hover {
+    background: rgba(255,255,255,0.07);
+    border-color: rgba(255,255,255,0.14);
+  }
+}
